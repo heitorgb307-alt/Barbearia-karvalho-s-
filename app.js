@@ -1,0 +1,2 @@
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('booking').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(this);const msg=`Olá! Gostaria de solicitar um agendamento na Karvalhos Barbearia.%0A%0ANome: ${encodeURIComponent(d.get('nome'))}%0AServiço: ${encodeURIComponent(d.get('servico'))}%0AData: ${encodeURIComponent(d.get('data'))}%0AHorário preferido: ${encodeURIComponent(d.get('hora'))}%0A%0A_Aguardo confirmação._`;window.open(`https://wa.me/5563992504616?text=${msg}`,'_blank');});

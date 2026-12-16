@@ -1,0 +1,20 @@
+KARVALHOS BARBEARIA — PROJETO INICIAL
+
+Arquivos:
+- index.html: estrutura do site
+- styles.css: visual responsivo grafite e dourado
+- app.js: formulário que envia pedido de horário ao WhatsApp
+- assets/: imagens recuperadas da biblioteca
+
+PUBLICAÇÃO NO GITHUB PELO CELULAR:
+1. Abra o repositório vazio no GitHub.
+2. Toque em "Add file" / "Adicionar arquivo" e depois "Upload files" / "Enviar arquivos" (ou use o link "enviando um arquivo existente" se ainda estiver na tela inicial).
+3. IMPORTANTE: o GitHub não descompacta ZIP automaticamente. Extraia este ZIP no celular e envie os arquivos e a pasta assets, mantendo a estrutura.
+4. Faça o commit das alterações.
+5. No Netlify, escolha Add new site > Import an existing project > GitHub e selecione este repositório.
+
+LIMITAÇÕES DESTA VERSÃO:
+- O formulário abre o WhatsApp com o pedido; não bloqueia horários nem confirma reservas automaticamente.
+- Para agendamento automático com disponibilidade real e mensagens automáticas é necessário backend/banco de dados e integração apropriada com WhatsApp Business.
+- Algumas fotos individuais antigas não estavam recuperáveis como arquivos separados. Foram usadas as imagens disponíveis (colagem, retrato e arte ilustrativa da depilação nasal). A imagem de referência da primeira versão está incluída apenas como referência visual.
+- Confirme os horários e os links de redes sociais antes da publicação.
