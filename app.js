@@ -1,2 +1,46 @@
-document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('booking').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(this);const msg=`Olá! Gostaria de solicitar um agendamento na Karvalhos Barbearia.%0A%0ANome: ${encodeURIComponent(d.get('nome'))}%0AServiço: ${encodeURIComponent(d.get('servico'))}%0AData: ${encodeURIComponent(d.get('data'))}%0AHorário preferido: ${encodeURIComponent(d.get('hora'))}%0A%0A_Aguardo confirmação._`;window.open(`https://wa.me/5563992504616?text=${msg}`,'_blank');});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const form = document.getElementById("booking");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const dados = new FormData(form);
+
+  const nome = dados.get("nome").trim();
+  const telefone = dados.get("telefone").trim();
+  const observacoes = dados.get("observacoes").trim();
+
+  const servicos = dados.getAll("servicos");
+  const produtos = dados.getAll("produtos");
+
+  if (servicos.length === 0 && produtos.length === 0) {
+    alert("Selecione pelo menos um serviço ou produto.");
+    return;
+  }
+
+  const mensagem = [
+    "Olá! Recebi uma nova solicitação pelo site da Karvalhos Barbearia.",
+    "",
+    "NOME: " + nome,
+    "WHATSAPP DO CLIENTE: " + telefone,
+    "",
+    "SERVIÇOS:",
+    servicos.length ? servicos.map(item => "• " + item).join("\n") : "Nenhum serviço selecionado.",
+    "",
+    "PRODUTOS:",
+    produtos.length ? produtos.map(item => "• " + item).join("\n") : "Nenhum produto selecionado.",
+    "",
+    "OBSERVAÇÕES:",
+    observacoes || "Nenhuma.",
+    "",
+    "Entrar em contato com o cliente para combinar os detalhes."
+  ].join("\n");
+
+  const numeroBarbearia = "5563991138986";
+  const link = "https://wa.me/" + numeroBarbearia + "?text=" + encodeURIComponent(mensagem);
+
+  window.open(link, "_blank");
+});
+
